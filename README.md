@@ -1,98 +1,77 @@
 # IPTV EPG
 
-Automatically generated XMLTV Electronic Programme Guide (EPG) for selected IPTV channel lineups.
+Daily XMLTV programme guides for **Strong 8K** and **Trex**, with a focus on Portuguese channels. Both guides are free to download and contain programme information only.
 
-The EPG is generated, filtered and published automatically.
+## Available guides
 
-## Available EPGs
+| Provider | Coverage |
+| --- | --- |
+| [Strong 8K](#strong-8k) | 🇵🇹 Portugal, with partial coverage of 🇬🇧 UK, 🇺🇸 US and selected 4K and 8K channels |
+| [Trex](#trex) | 🇵🇹 Portugal |
+
+Coverage is limited to channels we can match to a programme guide. UK, US, 4K and 8K coverage is still a work in progress.
+
+## Setup
+
+Copy the URL for your provider, add it as an EPG or XMLTV source in your IPTV player and assign it to the corresponding playlist. Then refresh the guide.
 
 ### Strong 8K
 
-**XMLTV (gzip compressed)**
-
 ```text
 https://JohnPulse.github.io/iptv-epg/epg-strong8k.xml.gz
 ```
 
-The guide currently covers matched channels from:
-
-- 🇵🇹 Portugal
-- 🇬🇧 United Kingdom (Work in progress)
-- 🇺🇸 United States (Work in progress)
-- Selected 4K / 8K channels (Work in progress)
-
-## Usage
-
-Add the following URL as an EPG/XMLTV source in your IPTV player or application:
+### Trex
 
 ```text
-https://JohnPulse.github.io/iptv-epg/epg-strong8k.xml.gz
+https://JohnPulse.github.io/iptv-epg/epg-trex.xml.gz
 ```
 
-Applications that support gzip-compressed XMLTV sources should be able to use the URL directly.
+Both URLs serve gzip-compressed XMLTV files. Players that support this format can use the URLs directly.
 
-## Matching
+**Channel logos** — If your player offers a logo preference, I recommend choosing logos from the EPG in your playlist settings.
 
-Channel matching is intentionally conservative.
+## How it works
 
-The main priority is to avoid assigning incorrect EPG data to a channel. Ambiguous matches are therefore left unmapped rather than automatically assigning a potentially incorrect guide.
+Both guides are generated and published automatically each day. It favours longer, more continuous coverage and can switch sources when a schedule becomes unavailable or outdated.
 
-The matching process includes exact name matching, controlled aliases, country-aware matching, conservative fuzzy matching, numeric channel protection and quality-aware matching.
+### Channel matching
 
-## Updates
+- **Strong 8K** refreshes its channel list automatically. It uses channel identifiers, exact names and aliases, followed by conservative fuzzy matching. It also checks the country, channel number and quality labels to reduce incorrect matches.
+- **Trex** uses a manually refreshed channel list. The guide includes alternative channel names to help players match streams that lack an EPG identifier. When several channels share an identifier, selected Portuguese channels take priority.
 
-The EPG is generated and published daily.
+Some channels may remain unmatched. If a channel shows the wrong schedule, try assigning the correct guide manually in your player.
 
-## Privacy & Security
+### XMLTV data
 
-This repository publishes **EPG metadata only**.
+Each guide may include channel identifiers, names, logos, programme titles, descriptions, start and end times, and other metadata supplied by the upstream sources.
 
-The published EPG does not intentionally contain IPTV account credentials, private playlists or authenticated IPTV stream URLs.
+## Privacy and security
 
-No IPTV username or password is required to download the EPG.
+The published guides contain EPG metadata only. They are designed to exclude IPTV account credentials, private playlists and authenticated stream URLs.
 
-## Future Providers
-
-The system is technically capable of supporting additional providers, but there are currently no plans to add any.
-
-## XMLTV
-
-The generated guide uses the XMLTV format and may include:
-
-- Channel identifiers and names
-- Programme titles
-- Programme descriptions
-- Start and end times
-- Channel icons and other metadata when available
-
-Programme information depends on the upstream EPG sources and may change without notice.
+You do not need an IPTV username or password to download either guide.
 
 ## FAQ
 
-### Why did you create this?
+### Why did you create this project?
 
-Manually matching EPG data to IPTV channels takes time, especially when dealing with large channel lineups.
-I wanted to create a way to automate as much of that process as possible while keeping the matching conservative, and hopefully save other users some time too.
+Matching channels by hand takes time, especially with a large playlist. I wanted to automate as much of that work as possible and share the results with others who use the same channel lineups.
 
-### But there are already services that can do this!
+### Why build another EPG when other services already exist?
 
-That's true, especially for countries such as the US, where several good EPG solutions are already available.
-However, I couldn't find a solution that worked as well for Portuguese channels and the specific channel lineup I use. That was one of the main reasons for creating this project.
+I found several good options for US channels, but I struggled to find one that covered the Portuguese channels I use and matched the names and identifiers in my playlists.
 
-### Can you create an EPG for provider X?
+### Can you add another provider?
 
-There are currently no plans to support additional providers.
-At the moment, the only supported provider is **Strong 8K**, and only selected channel categories are processed.
-The project was designed in a way that could support additional providers in the future, but there are no plans to do so at this time.
+Strong 8K and Trex are the only supported providers. I have no plans to add more at this time.
 
 ## Disclaimer
 
-This is an automatically generated EPG resource.
+Channel coverage, schedules, logos and other metadata depend on upstream sources. Information may be incomplete, contain errors or change without notice.
 
-Channel availability, schedules, programme information, logos and other metadata depend on upstream sources and are not guaranteed to be complete or error-free.
+## Support
 
-#### Support
+If you find this project useful, you can support its development.
 
-If you find this project useful, you can support its development:
-
-[![PayPal](https://img.shields.io/badge/PayPal-Donate-0070BA?logo=paypal&logoColor=white)](https://paypal.me/johnpulse)
+[![Donate via PayPal](https://img.shields.io/badge/PayPal-Donate-0070BA?logo=paypal&logoColor=white)](https://paypal.me/johnpulse)
